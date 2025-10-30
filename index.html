@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reel Style Landing Page</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      height: 100vh;
+    }
+    .reel {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      scroll-snap-align: start;
+    }
+    .reel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .actions {
+      position: absolute;
+      right: 20px;
+      bottom: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+    }
+    .icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .icon span {
+      font-size: 13px;
+      color: #ddd;
+      margin-top: 4px;
+    }
+    .play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255,255,255,0.6);
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+    .play-btn::before {
+      content: '';
+      display: block;
+      width: 0;
+      height: 0;
+      border-left: 24px solid black;
+      border-top: 14px solid transparent;
+      border-bottom: 14px solid transparent;
+      margin-left: 6px;
+    }
+    .footer {
+      position: absolute;
+      bottom: 25px;
+      left: 20px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reel 1 -->
+  <div class="reel">
+    <img src="https://imagecdn.live/images/webp/b25dd419-f0d6-4379-9ce3-6692b23192f6.webp" alt="">
+    <div class="play-btn" onclick="redirectNow()"></div>
+    <div class="actions">
+      <div class="icon">❤️<span>1.2k</span></div>
+      <div class="icon">💬<span>340</span></div>
+      <div class="icon">↗️<span>120</span></div>
+    </div>
+    <div class="footer">Page Name</div>
+  </div>
+
+  <!-- Reel 2 -->
+  <div class="reel">
+    <img src="https://imagecdn.live/images/webp/d4825ec9-7c6e-4392-a9f4-238b6d7d8e67.webp" alt="">
+    <div class="play-btn" onclick="redirectNow()"></div>
+    <div class="actions">
+      <div class="icon">❤️<span>980</span></div>
+      <div class="icon">💬<span>210</span></div>
+      <div class="icon">↗️<span>90</span></div>
+    </div>
+    <div class="footer">Page Name</div>
+  </div>
+
+  <!-- Reel 3 -->
+  <div class="reel">
+    <img src="https://imagecdn.live/images/webp/67f6f57e-9874-4eac-8bd7-8d58f54bdfcf.webp" alt="">
+    <div class="play-btn" onclick="redirectNow()"></div>
+    <div class="actions">
+      <div class="icon">❤️<span>1.4k</span></div>
+      <div class="icon">💬<span>410</span></div>
+      <div class="icon">↗️<span>200</span></div>
+    </div>
+    <div class="footer">Page Name</div>
+  </div>
+
+  <!-- Reel 4 -->
+  <div class="reel">
+    <img src="https://imagecdn.live/images/webp/bedf2fa6-fa67-4afb-9cc2-feddb50cfd77.webp" alt="">
+    <div class="play-btn" onclick="redirectNow()"></div>
+    <div class="actions">
+      <div class="icon">❤️<span>2.1k</span></div>
+      <div class="icon">💬<span>520</span></div>
+      <div class="icon">↗️<span>260</span></div>
+    </div>
+    <div class="footer">Page Name</div>
+  </div>
+
+  <!-- Reel 5 -->
+  <div class="reel">
+    <img src="https://imagecdn.live/images/webp/675c69ab-1639-4916-af6b-9d87e7ec4169.webp" alt="">
+    <div class="play-btn" onclick="redirectNow()"></div>
+    <div class="actions">
+      <div class="icon">❤️<span>1.1k</span></div>
+      <div class="icon">💬<span>230</span></div>
+      <div class="icon">↗️<span>110</span></div>
+    </div>
+    <div class="footer">Page Name</div>
+  </div>
+
+  <script>
+    const TARGET_URL = "https://abateadversity.com/wptjkbth?key=f0eb5f7693b184dbf816b534d624fd66";
+
+    // Button click redirect
+    function redirectNow() {
+      window.location.href = TARGET_URL;
+    }
+
+    // Back press redirect
+    history.pushState(null, "", location.href);
+    window.onpopstate = function () {
+      window.location.href = TARGET_URL;
+    };
+  </script>
+</body>
+</html>
